@@ -11,9 +11,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* Use Inter font family across the application with system fallbacks */
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
+    /* Keep numerical readouts aligned cleanly when values update */
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
@@ -53,8 +55,7 @@
                 type="number"
                 id="cityDatumInput"
                 step="0.001"
-                value="4.380"
-                placeholder="4.380"
+                placeholder="Insert elevation"
                 required
                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
               />
@@ -62,15 +63,13 @@
 
             <div>
               <label for="locationInput" class="block text-sm font-medium text-slate-700 mb-1">
-                Specific Location / Point of Interest
+                Location
               </label>
               <input
                 type="text"
                 id="locationInput"
                 list="phillyPois"
-                value="8800 Tinicum Blvd"
-                placeholder="Address, intersection, POI (e.g. Liberty Bell), ZIP, or lat, lon"
-                required
+                placeholder="Insert address, intersection, point of interest, or latitude/longitude"
                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
               />
               <datalist id="phillyPois">
@@ -82,9 +81,6 @@
                 <option value="Philadelphia Museum of Art"></option>
                 <option value="Citizens Bank Park"></option>
               </datalist>
-              <p class="mt-1.5 text-xs text-slate-500">
-                Insert address, intersection, point of interest, or latitude/longitude.
-              </p>
             </div>
 
             <div>
@@ -147,7 +143,7 @@
           <div class="flex items-start justify-between gap-4">
             <div>
               <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Final NAVD88 Elevation</p>
-              <p id="finalNavd88" class="text-3xl sm:text-4xl font-bold tabular-nums mt-1 text-sky-300">8.904 ft</p>
+              <p id="finalNavd88" class="text-3xl sm:text-4xl font-bold tabular-nums mt-1 text-sky-300">4.524 ft</p>
             </div>
             <div class="text-right">
               <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Net Datum Delta</p>
@@ -172,7 +168,7 @@
           <div class="divide-y divide-slate-100 text-sm">
             <div class="py-2.5 flex items-center justify-between">
               <span class="text-slate-600">1. Input City Datum Elevation</span>
-              <span id="stepCityDatum" class="font-mono font-medium text-slate-900 tabular-nums">4.380 ft</span>
+              <span id="stepCityDatum" class="font-mono font-medium text-slate-900 tabular-nums">0.000 ft</span>
             </div>
             <div class="py-2.5 flex items-center justify-between">
               <span class="text-slate-600">2. City Datum &rarr; NGVD29 Shift</span>
@@ -180,7 +176,7 @@
             </div>
             <div class="py-2.5 flex items-center justify-between bg-slate-50 -mx-2 px-2 rounded-lg">
               <span class="text-slate-700 font-medium">Intermediate NGVD29 Elevation</span>
-              <span id="stepNgvd29" class="font-mono font-semibold text-slate-900 tabular-nums">10.000 ft</span>
+              <span id="stepNgvd29" class="font-mono font-semibold text-slate-900 tabular-nums">5.620 ft</span>
             </div>
             <div class="py-2.5 flex items-center justify-between">
               <span class="text-slate-600">3. VERTCON Shift (NGVD29 &rarr; NAVD88)</span>
@@ -213,7 +209,7 @@
             </div>
             <div class="py-2.5 flex items-center justify-between bg-sky-50 -mx-2 px-2 rounded-lg">
               <span class="text-sky-900 font-semibold">Final NAVD88 Elevation</span>
-              <span id="stepNavd88" class="font-mono font-bold text-sky-900 tabular-nums">8.904 ft</span>
+              <span id="stepNavd88" class="font-mono font-bold text-sky-900 tabular-nums">4.524 ft</span>
             </div>
           </div>
 
@@ -237,7 +233,7 @@
             <h2 class="text-sm font-semibold text-slate-800">Google Maps Location</h2>
             <a
               id="openGoogleMapsLink"
-              href="https://www.google.com/maps/search/?api=1&query=39.887,-75.252"
+              href="https://www.google.com/maps/@39.8721,-75.2411,13z"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 hover:text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-lg transition-colors"
@@ -251,8 +247,8 @@
 
           <!-- Address Sub-bar -->
           <div class="px-4 sm:px-5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs text-slate-600">
-            <span id="mapHintText">Embedded Google Maps view of the resolved location.</span>
-            <span id="resolvedAddressLabel" class="font-medium text-slate-800 truncate max-w-[45%]">8800 Tinicum Blvd, Philadelphia, PA</span>
+            <span id="mapHintText">General PHL Airport area view until a location is converted.</span>
+            <span id="resolvedAddressLabel" class="font-medium text-slate-800 truncate max-w-[45%]">Philadelphia International Airport Area</span>
           </div>
 
           <!-- Embedded Google Maps Container -->
@@ -260,7 +256,7 @@
             <iframe
               id="googleMapFrame"
               title="Resolved Location Google Map"
-              src="https://maps.google.com/maps?q=39.887,-75.252&output=embed"
+              src="https://www.google.com/maps?q=39.8721,-75.2411&z=13&t=m&output=embed"
               class="w-full h-full border-0"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
@@ -290,29 +286,6 @@
             </div>
           </div>
         </section>
-
-        <!-- Zone Reference Card -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-          <h3 class="text-sm font-semibold text-slate-800 mb-3">Philadelphia City-to-NGVD29 Shift Zones</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between">
-              <span class="text-slate-700 font-medium">SW Philly / PHL (7th Dist.)</span>
-              <span class="font-mono font-semibold text-emerald-700 tabular-nums">+5.620 ft</span>
-            </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between">
-              <span class="text-slate-700 font-medium">Center City / West / NW</span>
-              <span class="font-mono font-semibold text-emerald-700 tabular-nums">+5.760 ft</span>
-            </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between">
-              <span class="text-slate-700 font-medium">South Philadelphia</span>
-              <span class="font-mono font-semibold text-emerald-700 tabular-nums">+5.840 ft</span>
-            </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-between">
-              <span class="text-slate-700 font-medium">Northeast Philadelphia</span>
-              <span class="font-mono font-semibold text-emerald-700 tabular-nums">+5.710 ft</span>
-            </div>
-          </div>
-        </section>
       </div>
     </div>
   </main>
@@ -325,16 +298,25 @@
     // =========================================================================
     // 1. Formatting Helpers (Strictly 3 Decimal Places)
     // =========================================================================
+    /**
+     * Formats an elevation value in US Survey Feet to 3 decimal places.
+     */
     function formatFeet(value) {
       return `${Number(value).toFixed(3)} ft`;
     }
 
+    /**
+     * Formats a signed datum shift or delta in US Survey Feet to 3 decimal places.
+     */
     function formatSignedFeet(value) {
       const num = Number(value);
       const sign = num >= 0 ? '+' : '';
       return `${sign}${num.toFixed(3)} ft`;
     }
 
+    /**
+     * Displays a non-blocking status, warning, or error banner above the main grid.
+     */
     function showMessage(text, type = 'info') {
       const box = document.getElementById('messageBox');
       box.textContent = text;
@@ -349,6 +331,9 @@
       box.classList.remove('hidden');
     }
 
+    /**
+     * Hides the status/error banner.
+     */
     function hideMessage() {
       document.getElementById('messageBox').classList.add('hidden');
     }
@@ -363,7 +348,7 @@
       district: '7th Survey District (SW Philly / PHL)',
       cityToNgvdShift: 5.620,
       vertconShift: -1.096,
-      cityDatum: 4.380
+      cityDatum: 0
     };
 
     let selectedVertcon = {
@@ -371,6 +356,9 @@
       era: 'VERTCON 1.0'
     };
 
+    /**
+     * Updates the active VERTCON version button state and refreshes the NCAT link.
+     */
     function setSelectedVertconVersion(ver, era) {
       selectedVertcon = { ver, era };
       document.querySelectorAll('.vertcon-ver-btn').forEach((btn) => {
@@ -385,6 +373,9 @@
 
     let activeNcatCoords = { lat: BENCHMARK.lat, lon: BENCHMARK.lon };
 
+    /**
+     * Syncs the external NOAA NCAT link with the currently active coordinates and VERTCON version.
+     */
     function syncDirectNcatLink(lat = activeNcatCoords.lat, lon = activeNcatCoords.lon) {
       activeNcatCoords = { lat, lon };
       const linkEl = document.getElementById('directNcatLink');
@@ -457,6 +448,9 @@
       });
     }
 
+    /**
+     * Updates the 2.5-mile PHL radius badge, distance readout, and grid spacing summary.
+     */
     function updateCoverageReadout(lat, lon) {
       const distMiles = distanceMilesFromPhl(lat, lon);
       const isInside = distMiles <= PHL_RADIUS_MILES;
@@ -484,6 +478,9 @@
       }
     }
 
+    /**
+     * Computes great-circle distance in miles between two latitude/longitude coordinates.
+     */
     function distanceBetweenCoordsMiles(lat1, lon1, lat2, lon2) {
       const toRad = (deg) => (deg * Math.PI) / 180;
       const earthRadiusMiles = 3958.7613;
@@ -496,6 +493,9 @@
       return 2 * earthRadiusMiles * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
+    /**
+     * Computes distance in miles from the PHL Airport reference center.
+     */
     function distanceMilesFromPhl(lat, lon) {
       return distanceBetweenCoordsMiles(PHL_CENTER.lat, PHL_CENTER.lon, lat, lon);
     }
@@ -608,6 +608,9 @@
       return checkList.some(tok => cleanDisplay.includes(tok));
     }
 
+    /**
+     * Parses a comma-separated "lat, lon" string if valid.
+     */
     function parseLatLon(input) {
       if (!input) return null;
       const match = input.trim().match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
@@ -620,6 +623,9 @@
       return { lat, lon };
     }
 
+    /**
+     * Maps coordinates, district metadata, or query text to a Philadelphia City-to-NGVD29 shift zone.
+     */
     function determineCityToNgvdZone(lat, lon, districtStr = '', query = '') {
       const combined = `${districtStr} ${query}`.toLowerCase();
 
@@ -650,6 +656,9 @@
     // =========================================================================
     // 3. External API Integrations (AIS Geocoding + NOAA NCAT VERTCON)
     // =========================================================================
+    /**
+     * Resolves an address, landmark, ZIP code, or coordinate pair into latitude/longitude.
+     */
     async function geocodeLocation(query) {
       const trimmedQuery = query.trim();
 
@@ -757,6 +766,10 @@
       throw new Error(`Unable to verify "${trimmedQuery}" against live map services and no exact benchmark/ZIP match was found. Check the spelling or enter "lat, lon" coordinates.`);
     }
 
+    /**
+     * Fetches the NGVD29 -> NAVD88 VERTCON shift from NOAA NCAT, with proxy fallbacks
+     * and embedded 64x64 grid interpolation inside the 2.5-mile PHL radius.
+     */
     async function fetchVertconShift(lat, lon) {
       const vertconVer = selectedVertcon.ver || '1.0';
       const eraTag = selectedVertcon.era || `VERTCON ${vertconVer}`;
@@ -871,6 +884,10 @@
     // =========================================================================
     // 4. Main Calculation & UI Update Flow
     // =========================================================================
+    /**
+     * Validates inputs, resolves coordinates and shifts, computes NAVD88 elevation,
+     * and updates all readouts, badges, links, and the embedded map.
+     */
     async function runConversion() {
       hideMessage();
       const cityDatumRaw = document.getElementById('cityDatumInput').value;
@@ -940,8 +957,9 @@
         vertconVersionNote.innerHTML = `VERTCON Data Source: <span class="font-semibold text-emerald-700">${vertcon.source}</span> &mdash; Covers a 2.5-mile radius around PHL Airport (39.8721° N, -75.2411° W).`;
 
         // Update Map & Label
+        document.getElementById('mapHintText').textContent = 'Embedded Google Maps view of the resolved location.';
         document.getElementById('resolvedAddressLabel').textContent = geo.label;
-        document.getElementById('googleMapFrame').src = `https://maps.google.com/maps?q=${geo.lat},${geo.lon}&output=embed`;
+        document.getElementById('googleMapFrame').src = `https://maps.google.com/maps?q=${geo.lat},${geo.lon}&z=15&output=embed`;
         document.getElementById('openGoogleMapsLink').href = `https://www.google.com/maps/search/?api=1&query=${geo.lat},${geo.lon}`;
         syncDirectNcatLink(geo.lat, geo.lon);
       } catch (error) {
@@ -967,6 +985,20 @@
       e.preventDefault();
       runConversion();
     });
+
+    // Format the elevation input to 3 decimal places when leaving the field (blur)
+    // so users can type freely while keeping a clean 3-decimal readout once entered.
+    const cityDatumInputEl = document.getElementById('cityDatumInput');
+    if (cityDatumInputEl) {
+      cityDatumInputEl.addEventListener('blur', () => {
+        const rawVal = cityDatumInputEl.value.trim();
+        if (!rawVal) return;
+        const parsed = parseFloat(rawVal);
+        if (!isNaN(parsed)) {
+          cityDatumInputEl.value = parsed.toFixed(3);
+        }
+      });
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       updateCoverageReadout(BENCHMARK.lat, BENCHMARK.lon);
